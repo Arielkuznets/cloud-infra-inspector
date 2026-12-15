@@ -1,0 +1,13 @@
+# Basic editor settings, read by every editor that supports EditorConfig.
+# Indentation of C++ code is left to .clang-format, added with the first engine code.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+# Two trailing spaces are a line break in Markdown.
+trim_trailing_whitespace = false

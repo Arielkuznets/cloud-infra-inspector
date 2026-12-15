@@ -1,0 +1,30 @@
+# --- Private files: they live outside the repo; this is a second fence ---
+planning/
+private/
+*.docx
+*.doc
+*.pdf
+~$*
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- OS and editors ---
+.vscode/
+.idea/
+.vs/
+Thumbs.db
+desktop.ini
+.DS_Store
+*Zone.Identifier
+
+# --- C++ build output ---
+engine/build/
+.cache/
+
+# --- Generated ---
+*.log

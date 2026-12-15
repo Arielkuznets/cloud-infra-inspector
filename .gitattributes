@@ -1,0 +1,11 @@
+# Store and check out text files with LF line endings on every platform.
+# A CRLF in a shell script breaks it inside Linux and Docker.
+* text=auto eol=lf
+
+# Binary files: never convert their bytes.
+*.png binary
+*.jpg binary
+*.ico binary
+*.gz binary
+*.xz binary
+*.zip binary
