@@ -1,0 +1,50 @@
+# Build description of the cii engine: the cii program and its tests.
+cmake_minimum_required(VERSION 3.25...4.2)
+project(cii VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)             # the code is C++20
+set(CMAKE_CXX_STANDARD_REQUIRED ON)    # stop if the compiler cannot do C++20
+set(CMAKE_CXX_EXTENSIONS OFF)          # standard C++ only, no compiler extensions
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)    # no C++20 modules here; the scan breaks on some paths
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)  # compile_commands.json, read by clang-tidy and the editor
+
+# Switches, set on the command line, such as: cmake -DCII_WERROR=ON
+option(CII_WERROR "Treat warnings as errors (CI)" OFF)
+option(CII_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
+
+# ASan stops the program on a memory error, UBSan on undefined behavior.
+# Set before any target, so every target is built with them.
+if(CII_SANITIZE)
+  set(CII_SANITIZE_FLAGS
+    -fsanitize=address,undefined
+    -fno-sanitize-recover=all  # stop at the first report instead of going on
+    -fno-omit-frame-pointer)   # readable call stacks in the reports
+  add_compile_options(${CII_SANITIZE_FLAGS})
+  add_link_options(${CII_SANITIZE_FLAGS})
+endif()
+
+# Warnings for our own code.
+set(CII_WARNINGS
+  -Wall -Wextra -Wpedantic        # the basic sets, and code that is not standard C++
+  -Wshadow                        # a name that hides another name
+  -Wconversion -Wsign-conversion  # conversions that can lose data or flip the sign
+  -Wold-style-cast)               # C-style casts such as (int)x
+if(CII_WERROR)
+  list(APPEND CII_WARNINGS -Werror)  # CI: any warning fails the build
+endif()
+
+# The program the user runs.
+add_executable(cii cli/main.cpp)
+target_compile_definitions(cii PRIVATE CII_VERSION="${PROJECT_VERSION}")
+target_compile_options(cii PRIVATE ${CII_WARNINGS})
+
+# Tests: two runs of the cii program itself.
+enable_testing()
+
+# cii --version prints the version.
+add_test(NAME cli_version COMMAND cii --version)
+set_tests_properties(cli_version PROPERTIES PASS_REGULAR_EXPRESSION "^cii ${PROJECT_VERSION}")
+
+# cii with an unknown argument must fail (exit code 64).
+add_test(NAME cli_usage COMMAND cii --no-such-option)
+set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)

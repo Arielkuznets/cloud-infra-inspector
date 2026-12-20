@@ -1,0 +1,5 @@
+# Layout of the C++ code: Google style, unchanged (2-space indent, 80 columns).
+# Run "clang-format -i <file>" to apply it; CI checks it with --dry-run.
+---
+Language: Cpp
+BasedOnStyle: Google
