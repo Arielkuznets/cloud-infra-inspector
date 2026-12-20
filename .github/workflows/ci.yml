@@ -1,0 +1,42 @@
+# Continuous integration: GitHub builds the engine and runs its tests on a
+# clean machine, for every push to main or dev and for every pull request.
+name: ci
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+# The jobs only read the code: they cannot push, comment or change anything.
+permissions:
+  contents: read
+
+jobs:
+  # Build and test with GCC; any compiler warning fails the build.
+  engine:
+    runs-on: ubuntu-26.04  # a fixed image: ubuntu-latest moves to new versions on its own
+    steps:
+      # Pinned by commit (v7.0.1), so a changed tag cannot change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Configure
+        run: >
+          cmake -S engine -B engine/build -G Ninja
+          -DCMAKE_CXX_COMPILER=g++-15 -DCMAKE_BUILD_TYPE=Debug -DCII_WERROR=ON
+      - name: Build
+        run: cmake --build engine/build
+      - name: Test
+        run: ctest --test-dir engine/build --output-on-failure
+
+  # Formatting, clang-tidy and the privacy check. Any finding fails the run.
+  lint:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Formatting (clang-format)
+        run: clang-format-21 --dry-run --Werror $(git ls-files 'engine/*.cpp' 'engine/*.hpp')
+      - name: Static analysis (clang-tidy)
+        run: |
+          cmake -S engine -B engine/build -G Ninja -DCMAKE_CXX_COMPILER=clang++-21
+          clang-tidy-21 -p engine/build --quiet --warnings-as-errors='*' $(git ls-files 'engine/*.cpp')
+      - name: No private files in the repository
+        run: bash scripts/check-private.sh --all

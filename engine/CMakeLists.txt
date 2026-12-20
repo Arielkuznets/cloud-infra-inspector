@@ -37,3 +37,14 @@ endif()
 add_executable(cii cli/main.cpp)
 target_compile_definitions(cii PRIVATE CII_VERSION="${PROJECT_VERSION}")
 target_compile_options(cii PRIVATE ${CII_WARNINGS})
+
+# Tests: two runs of the cii program itself.
+enable_testing()
+
+# cii --version prints the version.
+add_test(NAME cli_version COMMAND cii --version)
+set_tests_properties(cli_version PROPERTIES PASS_REGULAR_EXPRESSION "^cii ${PROJECT_VERSION}")
+
+# cii with an unknown argument must fail (exit code 64).
+add_test(NAME cli_usage COMMAND cii --no-such-option)
+set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)
