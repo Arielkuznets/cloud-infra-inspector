@@ -1,0 +1,24 @@
+# Static checks for the C++ code.
+# Local runs show the warnings; CI turns them into errors.
+Checks:
+  # Start with every check off, then turn on only the ones below.
+  - '-*'
+  # Code that compiles but is probably a bug.
+  - 'bugprone-*'
+  # Off: warns on any two adjacent parameters of the same type; noise, not bugs.
+  - '-bugprone-easily-swappable-parameters'
+  # Limit on how hard one function is to follow (value under CheckOptions).
+  - 'readability-function-cognitive-complexity'
+  # Limits on the size of one function (values under CheckOptions).
+  - 'readability-function-size'
+# Check our own headers (src/cii/), not those of external libraries.
+HeaderFilterRegex: '.*/src/cii/.*'
+CheckOptions:
+  # Cognitive complexity of one function: at most 15 (the default is 25).
+  readability-function-cognitive-complexity.Threshold: 15
+  # Do not count the code that macros expand to, such as GoogleTest's EXPECT_EQ.
+  readability-function-cognitive-complexity.IgnoreMacros: true
+  # At most 60 lines in one function.
+  readability-function-size.LineThreshold: 60
+  # The body is level 1, so at most 3 blocks nested inside it.
+  readability-function-size.NestingThreshold: 4
