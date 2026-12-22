@@ -38,6 +38,12 @@ endif()
 add_library(cii_core INTERFACE)
 target_include_directories(cii_core INTERFACE src)
 
+# The code that reads the input files. A library of its own, so that the core
+# stays without external libraries.
+add_library(cii_io STATIC src/cii/io/json_limits.cpp)
+target_link_libraries(cii_io PUBLIC cii_core)
+target_compile_options(cii_io PRIVATE ${CII_WARNINGS})
+
 # The program the user runs.
 add_executable(cii cli/main.cpp)
 target_compile_definitions(cii PRIVATE CII_VERSION="${PROJECT_VERSION}")
@@ -56,8 +62,10 @@ FetchContent_Declare(googletest
 FetchContent_MakeAvailable(googletest)
 
 # The unit tests are a second program. gtest_main gives it a ready main().
-add_executable(cii_unit_tests tests/test_error.cpp)
-target_link_libraries(cii_unit_tests PRIVATE cii_core GTest::gtest_main)
+add_executable(cii_unit_tests
+  tests/test_error.cpp
+  tests/test_json_limits.cpp)
+target_link_libraries(cii_unit_tests PRIVATE cii_core cii_io GTest::gtest_main)
 target_compile_options(cii_unit_tests PRIVATE ${CII_WARNINGS})
 
 # Finds every TEST in that program, so ctest runs and reports each one by name.
