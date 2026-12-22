@@ -33,13 +33,36 @@ if(CII_WERROR)
   list(APPEND CII_WARNINGS -Werror)  # CI: any warning fails the build
 endif()
 
+# The core library. It links no external library.
+# INTERFACE: only headers so far, so there is nothing to compile yet.
+add_library(cii_core INTERFACE)
+target_include_directories(cii_core INTERFACE src)
+
 # The program the user runs.
 add_executable(cii cli/main.cpp)
 target_compile_definitions(cii PRIVATE CII_VERSION="${PROJECT_VERSION}")
 target_compile_options(cii PRIVATE ${CII_WARNINGS})
 
-# Tests: two runs of the cii program itself.
+# Tests: unit tests of our code, and two runs of the cii program itself.
 enable_testing()
+
+# GoogleTest, the library the unit tests are written with. CMake downloads it
+# into the build folder and checks its SHA-256: a changed file stops the build.
+include(FetchContent)
+FetchContent_Declare(googletest
+  URL https://github.com/google/googletest/releases/download/v1.18.0/googletest-1.18.0.tar.gz
+  URL_HASH SHA256=6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5
+  SYSTEM)  # not our code: no warnings from its headers
+FetchContent_MakeAvailable(googletest)
+
+# The unit tests are a second program. gtest_main gives it a ready main().
+add_executable(cii_unit_tests tests/test_error.cpp)
+target_link_libraries(cii_unit_tests PRIVATE cii_core GTest::gtest_main)
+target_compile_options(cii_unit_tests PRIVATE ${CII_WARNINGS})
+
+# Finds every TEST in that program, so ctest runs and reports each one by name.
+include(GoogleTest)
+gtest_discover_tests(cii_unit_tests)
 
 # cii --version prints the version.
 add_test(NAME cli_version COMMAND cii --version)
