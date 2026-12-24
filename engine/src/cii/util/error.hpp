@@ -19,8 +19,7 @@ struct InputError : std::runtime_error {
 struct LimitExceeded : std::runtime_error {
   LimitId limit;
 
-  LimitExceeded(LimitId id, const std::string& detail)
-      : std::runtime_error(detail), limit(id) {}
+  LimitExceeded(LimitId id, const std::string& detail) : std::runtime_error(detail), limit(id) {}
 };
 
 // A bug in the engine: a state that should never happen. Exit code 4.
