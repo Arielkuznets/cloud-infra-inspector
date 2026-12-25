@@ -52,31 +52,34 @@ std::string error_from(const std::filesystem::path& path, const Limits& limits =
 
 TEST(JsonFile, MissingFileIsStopped) {
   const std::string path = testing::TempDir() + "Missing.json";
-  EXPECT_EQ(error_from(path), "InputError: Missing.json: cannot open the file");
+  EXPECT_EQ(error_from(path), "InputError: " + path + ": cannot open the file");
 }
 
 // The message says where the mistake is: here, a wrong bracket.
 TEST(JsonFile, BrokenJsonIsStopped) {
-  const std::string error = error_from(write_file("Broken.json", R"({"Vpcs": [})"));
-  EXPECT_TRUE(error.starts_with("InputError: Broken.json: ")) << error;
+  const auto path = write_file("Broken.json", R"({"Vpcs": [})");
+  const std::string error = error_from(path);
+  EXPECT_TRUE(error.starts_with("InputError: " + path.string() + ": ")) << error;
   EXPECT_NE(error.find("line 1, column 11"), std::string::npos) << error;
 }
 
 // The JSON is correct, but no number type can hold this value.
 TEST(JsonFile, HugeNumberIsStopped) {
-  const std::string error = error_from(write_file("Number.json", "[1e999]"));
-  EXPECT_TRUE(error.starts_with("InputError: Number.json: ")) << error;
+  const auto path = write_file("Number.json", "[1e999]");
+  const std::string error = error_from(path);
+  EXPECT_TRUE(error.starts_with("InputError: " + path.string() + ": ")) << error;
 }
 
 // The library quotes the broken string in its message: only the start is kept.
 TEST(JsonFile, LongMessageIsCut) {
   const std::string never_closed = "\"" + std::string(5000, 'a');
-  EXPECT_LT(error_from(write_file("Long.json", never_closed)).size(), 300u);
+  EXPECT_LT(error_from(write_file("Long.json", never_closed)).size(), 1000u);
 }
 
 // The text {} in UTF-16, which starts with FF FE or with FE FF.
 TEST(JsonFile, Utf16IsStopped) {
-  const std::string message = "InputError: Utf16.json: the file is UTF-16";
+  const std::string path = testing::TempDir() + "Utf16.json";
+  const std::string message = "InputError: " + path + ": the file is UTF-16";
   const std::string low_byte_first("\xFF\xFE{\0}\0", 6);
   const std::string high_byte_first("\xFE\xFF\0{\0}", 6);
   EXPECT_TRUE(error_from(write_file("Utf16.json", low_byte_first)).starts_with(message));
@@ -85,8 +88,9 @@ TEST(JsonFile, Utf16IsStopped) {
 
 // 4 brackets open at once, with a limit of 3.
 TEST(JsonFile, DeepJsonIsStopped) {
-  const std::string error = error_from(write_file("Deep.json", "[[[[]]]]"), {.json_depth = 3});
-  EXPECT_EQ(error, "LimitExceeded: Deep.json: too many brackets open at once");
+  const auto path = write_file("Deep.json", "[[[[]]]]");
+  EXPECT_EQ(error_from(path, {.json_depth = 3}),
+            "LimitExceeded: " + path.string() + ": too many brackets open at once");
 }
 
 // A small limit for the size only, so nothing else can stop these files.
@@ -98,12 +102,13 @@ TEST(JsonFile, FileAtTheLimitPasses) {
 
 // 11 bytes: one too many. The error still says which limit it was.
 TEST(JsonFile, FileOverTheLimitIsStopped) {
+  const auto path = write_file("Large.json", "[123456789]");
   try {
-    read_json_file(write_file("Large.json", "[123456789]"), kTenBytes);
+    read_json_file(path, kTenBytes);
     FAIL() << "nothing was thrown";
   } catch (const LimitExceeded& e) {
     EXPECT_EQ(e.limit, LimitId::FileBytes);
-    EXPECT_STREQ(e.what(), "Large.json: the file is too large");
+    EXPECT_EQ(e.what(), path.string() + ": the file is too large");
   }
 }
 

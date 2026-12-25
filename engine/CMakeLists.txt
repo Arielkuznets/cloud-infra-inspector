@@ -56,7 +56,8 @@ target_include_directories(cii_core INTERFACE src)
 # stays without external libraries.
 add_library(cii_io STATIC
   src/cii/io/json_file.cpp
-  src/cii/io/json_limits.cpp)
+  src/cii/io/json_limits.cpp
+  src/cii/io/snapshot.cpp)
 target_link_libraries(cii_io PUBLIC cii_core nlohmann_json::nlohmann_json)
 target_compile_options(cii_io PRIVATE ${CII_WARNINGS})
 
@@ -72,7 +73,8 @@ enable_testing()
 add_executable(cii_unit_tests
   tests/test_error.cpp
   tests/test_json_file.cpp
-  tests/test_json_limits.cpp)
+  tests/test_json_limits.cpp
+  tests/test_snapshot.cpp)
 target_link_libraries(cii_unit_tests PRIVATE cii_core cii_io GTest::gtest_main)
 target_compile_options(cii_unit_tests PRIVATE ${CII_WARNINGS})
 

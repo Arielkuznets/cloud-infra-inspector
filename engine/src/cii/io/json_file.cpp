@@ -9,6 +9,7 @@
 
 namespace cii::io {
 
+using util::check_limit;
 using util::InputError;
 using util::LimitExceeded;
 using util::LimitId;
@@ -31,9 +32,8 @@ std::string read_text(const std::filesystem::path& path, const util::Limits& lim
   if (!file) {
     throw InputError("cannot open the file");
   }
-  if (std::filesystem::file_size(path) > limits.file_bytes) {
-    throw LimitExceeded(LimitId::FileBytes, "the file is too large");
-  }
+  const std::uint64_t bytes = std::filesystem::file_size(path);
+  check_limit(bytes, limits.file_bytes, LimitId::FileBytes, "the file is too large");
   std::ostringstream buffer;
   buffer << file.rdbuf();  // copies everything that is in the file
   std::string text = buffer.str();
@@ -55,7 +55,7 @@ nlohmann::json parse_json(const std::string& text) {
 }  // namespace
 
 nlohmann::json read_json_file(const std::filesystem::path& path, const util::Limits& limits) {
-  const std::string name = path.filename().string() + ": ";
+  const std::string name = path.string() + ": ";
   try {
     const std::string text = read_text(path, limits);
     check_json_limits(text, limits);

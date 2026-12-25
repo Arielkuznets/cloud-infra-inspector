@@ -2,6 +2,7 @@
 // has its own exit code.
 #pragma once
 
+#include <cstdint>
 #include <stdexcept>
 #include <string>
 
@@ -21,6 +22,13 @@ struct LimitExceeded : std::runtime_error {
 
   LimitExceeded(LimitId id, const std::string& detail) : std::runtime_error(detail), limit(id) {}
 };
+
+// Throws LimitExceeded if the value is over its limit.
+inline void check_limit(std::uint64_t value, std::uint64_t limit, LimitId id, const char* message) {
+  if (value > limit) {
+    throw LimitExceeded(id, message);
+  }
+}
 
 // A bug in the engine: a state that should never happen. Exit code 4.
 struct InternalError : std::logic_error {

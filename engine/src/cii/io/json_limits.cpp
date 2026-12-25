@@ -9,6 +9,7 @@
 
 namespace cii::io {
 
+using util::check_limit;
 using util::LimitExceeded;
 using util::LimitId;
 
@@ -24,14 +25,13 @@ std::size_t end_of_string(const std::string& text, std::size_t open, const util:
     i += (text[i] == '\\') ? 2u : 1u;
   }
   const std::size_t length = i - open - 1;  // without the two quotes
-  if (length > limits.string_bytes) {
-    throw LimitExceeded(LimitId::StringBytes, "a string is too long");
-  }
+  check_limit(length, limits.string_bytes, LimitId::StringBytes, "a string is too long");
   return i;
 }
 
 }  // namespace
 
+// Time: O(n) for n characters, in one pass. Memory: O(1).
 void check_json_limits(const std::string& text, const util::Limits& limits) {
   // How each character changes the number of open brackets. Any other character
   // changes nothing: [] gives 0 for a key that is not in the map.
