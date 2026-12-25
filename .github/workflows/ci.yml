@@ -12,9 +12,13 @@ permissions:
   contents: read
 
 jobs:
-  # Build and test with GCC; any compiler warning fails the build.
+  # Build and test with GCC; any compiler warning fails the build. It runs twice:
+  # as it is, and with the checks for memory errors (ASan and UBSan).
   engine:
     runs-on: ubuntu-26.04  # a fixed image: ubuntu-latest moves to new versions on its own
+    strategy:
+      matrix:
+        sanitize: ["OFF", "ON"]
     steps:
       # Pinned by commit (v7.0.1), so a changed tag cannot change what runs here.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -22,6 +26,7 @@ jobs:
         run: >
           cmake -S engine -B engine/build -G Ninja
           -DCMAKE_CXX_COMPILER=g++-15 -DCMAKE_BUILD_TYPE=Debug -DCII_WERROR=ON
+          -DCII_SANITIZE=${{ matrix.sanitize }}
       - name: Build
         run: cmake --build engine/build
       - name: Test

@@ -95,3 +95,8 @@ set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)
 
 # A folder that does not exist is bad input: exit code 2.
 add_test(NAME cli_bad_input COMMAND sh -c "$<TARGET_FILE:cii> inspect no-such-folder; test $? -eq 2")
+
+# The two example networks can be read.
+set(CII_NETWORKS ${PROJECT_SOURCE_DIR}/../scenarios/external)
+add_test(NAME cli_batfish COMMAND cii inspect ${CII_NETWORKS}/batfish/aws_configs)
+add_test(NAME cli_terragoat COMMAND cii inspect ${CII_NETWORKS}/terragoat/aws_configs)

@@ -1,0 +1,161 @@
+{
+    "NetworkAcls": [
+        {
+            "Associations": [
+                {
+                    "NetworkAclAssociationId": "aclassoc-e4dfbe92fdf00f3e1",
+                    "NetworkAclId": "acl-f01a59599ebcbf4a7",
+                    "SubnetId": "subnet-1289f1514b4c49ce3"
+                },
+                {
+                    "NetworkAclAssociationId": "aclassoc-8a6046208311ec0bf",
+                    "NetworkAclId": "acl-f01a59599ebcbf4a7",
+                    "SubnetId": "subnet-184de9d9bb891cd1c"
+                },
+                {
+                    "NetworkAclAssociationId": "aclassoc-d34284688e13b0be4",
+                    "NetworkAclId": "acl-f01a59599ebcbf4a7",
+                    "SubnetId": "subnet-5ca11afd332014b20"
+                },
+                {
+                    "NetworkAclAssociationId": "aclassoc-8c16512470cfb3b2e",
+                    "NetworkAclId": "acl-f01a59599ebcbf4a7",
+                    "SubnetId": "subnet-3768b0380ab7aefcc"
+                }
+            ],
+            "Entries": [
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": true,
+                    "Protocol": "-1",
+                    "RuleAction": "allow",
+                    "RuleNumber": 100
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": true,
+                    "Protocol": "-1",
+                    "RuleAction": "deny",
+                    "RuleNumber": 32767
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": false,
+                    "Protocol": "-1",
+                    "RuleAction": "allow",
+                    "RuleNumber": 100
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": false,
+                    "Protocol": "-1",
+                    "RuleAction": "deny",
+                    "RuleNumber": 32767
+                }
+            ],
+            "IsDefault": true,
+            "NetworkAclId": "acl-f01a59599ebcbf4a7",
+            "Tags": [],
+            "VpcId": "vpc-23b68f714087ed17d",
+            "OwnerId": "123456789012"
+        },
+        {
+            "Associations": [
+                {
+                    "NetworkAclAssociationId": "aclassoc-68eb38cc569d8387e",
+                    "NetworkAclId": "acl-395b43499f7c7adb9",
+                    "SubnetId": "subnet-fcfadca455eeff010"
+                },
+                {
+                    "NetworkAclAssociationId": "aclassoc-e9f833f5ed6658376",
+                    "NetworkAclId": "acl-395b43499f7c7adb9",
+                    "SubnetId": "subnet-ed21b50780ef4d6c1"
+                }
+            ],
+            "Entries": [
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": true,
+                    "Protocol": "-1",
+                    "RuleAction": "allow",
+                    "RuleNumber": 100
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": true,
+                    "Protocol": "-1",
+                    "RuleAction": "deny",
+                    "RuleNumber": 32767
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": false,
+                    "Protocol": "-1",
+                    "RuleAction": "allow",
+                    "RuleNumber": 100
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": false,
+                    "Protocol": "-1",
+                    "RuleAction": "deny",
+                    "RuleNumber": 32767
+                }
+            ],
+            "IsDefault": true,
+            "NetworkAclId": "acl-395b43499f7c7adb9",
+            "Tags": [],
+            "VpcId": "vpc-5f6f0311de49061a3",
+            "OwnerId": "123456789012"
+        },
+        {
+            "Associations": [
+                {
+                    "NetworkAclAssociationId": "aclassoc-fbeaf7f735fb5c7aa",
+                    "NetworkAclId": "acl-15fe3602d557f7eb2",
+                    "SubnetId": "subnet-86ca17cb5347d15d7"
+                },
+                {
+                    "NetworkAclAssociationId": "aclassoc-63c76ff6ab6b6409d",
+                    "NetworkAclId": "acl-15fe3602d557f7eb2",
+                    "SubnetId": "subnet-f5f4e2cfb21550852"
+                }
+            ],
+            "Entries": [
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": true,
+                    "Protocol": "-1",
+                    "RuleAction": "allow",
+                    "RuleNumber": 100
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": true,
+                    "Protocol": "-1",
+                    "RuleAction": "deny",
+                    "RuleNumber": 32767
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": false,
+                    "Protocol": "-1",
+                    "RuleAction": "allow",
+                    "RuleNumber": 100
+                },
+                {
+                    "CidrBlock": "0.0.0.0/0",
+                    "Egress": false,
+                    "Protocol": "-1",
+                    "RuleAction": "deny",
+                    "RuleNumber": 32767
+                }
+            ],
+            "IsDefault": true,
+            "NetworkAclId": "acl-15fe3602d557f7eb2",
+            "Tags": [],
+            "VpcId": "vpc-1fb7e5932e6ec8315",
+            "OwnerId": "123456789012"
+        }
+    ]
+}

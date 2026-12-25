@@ -1,0 +1,121 @@
+{
+    "RouteTables": [
+        {
+            "Associations": [
+                {
+                    "Main": true,
+                    "RouteTableAssociationId": "rtbassoc-d1d7c9057d9365f85",
+                    "RouteTableId": "rtb-0535c3fb472bb1239",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "RouteTableId": "rtb-0535c3fb472bb1239",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "172.31.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [],
+            "VpcId": "vpc-23b68f714087ed17d",
+            "OwnerId": "123456789012"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": true,
+                    "RouteTableAssociationId": "rtbassoc-a109e9fb34adf468d",
+                    "RouteTableId": "rtb-438bc906035abd810",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "RouteTableId": "rtb-438bc906035abd810",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "172.16.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [],
+            "VpcId": "vpc-5f6f0311de49061a3",
+            "OwnerId": "123456789012"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": true,
+                    "RouteTableAssociationId": "rtbassoc-096cfb7040d59a1f0",
+                    "RouteTableId": "rtb-cbdb5f636f3c3fe84",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "RouteTableId": "rtb-cbdb5f636f3c3fe84",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.10.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [],
+            "VpcId": "vpc-1fb7e5932e6ec8315",
+            "OwnerId": "123456789012"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-bf075fa27aaa3d5bb",
+                    "RouteTableId": "rtb-e0ef32fbb5969114e",
+                    "SubnetId": "subnet-fcfadca455eeff010",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                },
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-4bbfddb1819734110",
+                    "RouteTableId": "rtb-e0ef32fbb5969114e",
+                    "SubnetId": "subnet-ed21b50780ef4d6c1",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "RouteTableId": "rtb-e0ef32fbb5969114e",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "172.16.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "GatewayId": "igw-d38fd537575c244bb",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "123456789012-acme-dev-rtb"
+                }
+            ],
+            "VpcId": "vpc-5f6f0311de49061a3",
+            "OwnerId": "123456789012"
+        }
+    ]
+}
