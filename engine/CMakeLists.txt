@@ -33,13 +33,57 @@ if(CII_WERROR)
   list(APPEND CII_WARNINGS -Werror)  # CI: any warning fails the build
 endif()
 
+# The two external libraries. CMake downloads them into the build
+# folder and checks their SHA-256: a changed file stops the build.
+# SYSTEM: not our code, so no warnings from their headers.
+include(FetchContent)
+FetchContent_Declare(nlohmann_json  # parses the JSON files
+  URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+  URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
+  SYSTEM)
+FetchContent_Declare(googletest  # the unit tests are written with it
+  URL https://github.com/google/googletest/releases/download/v1.18.0/googletest-1.18.0.tar.gz
+  URL_HASH SHA256=6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5
+  SYSTEM)
+FetchContent_MakeAvailable(nlohmann_json googletest)
+
+# The core library. It links no external library.
+# INTERFACE: only headers so far, so there is nothing to compile yet.
+add_library(cii_core INTERFACE)
+target_include_directories(cii_core INTERFACE src)
+
+# The code that reads the input files. A library of its own, so that the core
+# stays without external libraries.
+add_library(cii_io STATIC
+  src/cii/io/json_file.cpp
+  src/cii/io/json_limits.cpp
+  src/cii/io/snapshot.cpp)
+target_link_libraries(cii_io PUBLIC cii_core nlohmann_json::nlohmann_json)
+target_compile_options(cii_io PRIVATE ${CII_WARNINGS})
+
 # The program the user runs.
 add_executable(cii cli/main.cpp)
+target_link_libraries(cii PRIVATE cii_io)
 target_compile_definitions(cii PRIVATE CII_VERSION="${PROJECT_VERSION}")
 target_compile_options(cii PRIVATE ${CII_WARNINGS})
 
-# Tests: two runs of the cii program itself.
+# Tests: unit tests of our code, and runs of the cii program itself.
 enable_testing()
+
+# The unit tests are a second program. gtest_main gives it a ready main().
+add_executable(cii_unit_tests
+  tests/test_error.cpp
+  tests/test_json_file.cpp
+  tests/test_json_limits.cpp
+  tests/test_snapshot.cpp)
+target_link_libraries(cii_unit_tests PRIVATE cii_core cii_io GTest::gtest_main)
+target_compile_options(cii_unit_tests PRIVATE ${CII_WARNINGS})
+
+# Finds every TEST in that program, so ctest runs and reports each one by name.
+# TEST_TMPDIR: files that a test writes go to the build folder.
+include(GoogleTest)
+gtest_discover_tests(cii_unit_tests
+  PROPERTIES ENVIRONMENT "TEST_TMPDIR=${CMAKE_CURRENT_BINARY_DIR}")
 
 # cii --version prints the version.
 add_test(NAME cli_version COMMAND cii --version)
@@ -48,3 +92,11 @@ set_tests_properties(cli_version PROPERTIES PASS_REGULAR_EXPRESSION "^cii ${PROJ
 # cii with an unknown argument must fail (exit code 64).
 add_test(NAME cli_usage COMMAND cii --no-such-option)
 set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)
+
+# A folder that does not exist is bad input: exit code 2.
+add_test(NAME cli_bad_input COMMAND sh -c "$<TARGET_FILE:cii> inspect no-such-folder; test $? -eq 2")
+
+# The two example networks can be read.
+set(CII_NETWORKS ${PROJECT_SOURCE_DIR}/../scenarios/external)
+add_test(NAME cli_batfish COMMAND cii inspect ${CII_NETWORKS}/batfish/aws_configs)
+add_test(NAME cli_terragoat COMMAND cii inspect ${CII_NETWORKS}/terragoat/aws_configs)

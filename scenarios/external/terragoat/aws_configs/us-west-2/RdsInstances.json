@@ -1,0 +1,94 @@
+{
+    "DBInstances": [
+        {
+            "DBInstanceIdentifier": "rds-123456789012-acme-dev",
+            "DBInstanceClass": "db.t3.micro",
+            "Engine": "mysql",
+            "DBInstanceStatus": "available",
+            "MasterUsername": "admin",
+            "DBName": "db1",
+            "Endpoint": {
+                "Address": "rds-123456789012-acme-dev.aaaaaaaaaa.us-west-2.rds.amazonaws.com",
+                "Port": 3306
+            },
+            "AllocatedStorage": 20,
+            "InstanceCreateTime": "2026-11-19T16:31:58.638342Z",
+            "PreferredBackupWindow": "13:14-13:44",
+            "BackupRetentionPeriod": 0,
+            "DBSecurityGroups": [],
+            "VpcSecurityGroups": [
+                {
+                    "VpcSecurityGroupId": "sg-95266c19b811ce715",
+                    "Status": "active"
+                }
+            ],
+            "DBParameterGroups": [
+                {
+                    "DBParameterGroupName": "pg-123456789012-acme-dev",
+                    "ParameterApplyStatus": "in-sync"
+                }
+            ],
+            "AvailabilityZone": "us-west-2a",
+            "DBSubnetGroup": {
+                "DBSubnetGroupName": "sg-123456789012-acme-dev",
+                "DBSubnetGroupDescription": "Terraform DB Subnet Group",
+                "VpcId": "vpc-5f6f0311de49061a3",
+                "SubnetGroupStatus": "Complete",
+                "Subnets": [
+                    {
+                        "SubnetIdentifier": "subnet-fcfadca455eeff010",
+                        "SubnetAvailabilityZone": {
+                            "Name": "us-west-2a"
+                        },
+                        "SubnetStatus": "Active"
+                    },
+                    {
+                        "SubnetIdentifier": "subnet-ed21b50780ef4d6c1",
+                        "SubnetAvailabilityZone": {
+                            "Name": "us-west-2b"
+                        },
+                        "SubnetStatus": "Active"
+                    }
+                ],
+                "DBSubnetGroupArn": "arn:aws:rds:us-west-2:123456789012:subgrp:sg-123456789012-acme-dev"
+            },
+            "PreferredMaintenanceWindow": "wed:06:38-wed:07:08",
+            "LatestRestorableTime": "2026-11-19T16:33:39.487210Z",
+            "MultiAZ": false,
+            "EngineVersion": "8.0",
+            "AutoMinorVersionUpgrade": true,
+            "ReadReplicaDBInstanceIdentifiers": [],
+            "LicenseModel": "general-public-license",
+            "OptionGroupMemberships": [
+                {
+                    "OptionGroupName": "og-123456789012-acme-dev",
+                    "Status": "in-sync"
+                }
+            ],
+            "PubliclyAccessible": true,
+            "StorageType": "gp2",
+            "DbInstancePort": 3306,
+            "StorageEncrypted": false,
+            "DbiResourceId": "db-M5ENSHXFPU6XHZ4G4ZEI5QIO2U",
+            "CACertificateIdentifier": "rds-ca-default",
+            "DomainMemberships": [],
+            "CopyTagsToSnapshot": false,
+            "MonitoringInterval": 0,
+            "DBInstanceArn": "arn:aws:rds:us-west-2:123456789012:db:rds-123456789012-acme-dev",
+            "IAMDatabaseAuthenticationEnabled": false,
+            "EnabledCloudwatchLogsExports": [],
+            "DeletionProtection": false,
+            "AssociatedRoles": [],
+            "TagList": [
+                {
+                    "Key": "Name",
+                    "Value": "123456789012-acme-dev-rds"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "123456789012-acme-dev"
+                }
+            ]
+        }
+    ]
+}

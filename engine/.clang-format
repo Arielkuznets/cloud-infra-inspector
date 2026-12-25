@@ -1,5 +1,11 @@
-# Layout of the C++ code: Google style, unchanged (2-space indent, 80 columns).
+# Layout of the C++ code: Google style (2-space indent), with two changes.
 # Run "clang-format -i <file>" to apply it; CI checks it with --dry-run.
 ---
 Language: Cpp
 BasedOnStyle: Google
+
+# Google allows 80 columns. With 100, a function's signature fits on one line.
+ColumnLimit: 100
+
+# A function outside a class, such as a TEST, is not squeezed into one line.
+AllowShortFunctionsOnASingleLine: Inline
