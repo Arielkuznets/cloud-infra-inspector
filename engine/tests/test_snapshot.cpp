@@ -43,6 +43,14 @@ TEST(Snapshot, MissingFileIsStopped) {
   EXPECT_THROW(read_snapshot(folder, Limits{}), InputError);
 }
 
+TEST(Snapshot, WrongContentIsStopped) {
+  const fs::path folder = make_folder("content");
+  for (const std::string text : {"{}", R"({"Vpcs": 5})", R"({"Vpcs": [], "NextToken": "x"})"}) {
+    std::ofstream(folder / "us-east-2" / "Vpcs.json") << text;
+    EXPECT_THROW(read_snapshot(folder, Limits{}), InputError) << text;
+  }
+}
+
 TEST(Snapshot, FolderWithoutRegionsIsStopped) {
   EXPECT_THROW(read_snapshot(testing::TempDir() + "no-such-folder", Limits{}), InputError);
 }

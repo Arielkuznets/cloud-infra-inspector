@@ -63,10 +63,11 @@ target_compile_options(cii_io PRIVATE ${CII_WARNINGS})
 
 # The program the user runs.
 add_executable(cii cli/main.cpp)
+target_link_libraries(cii PRIVATE cii_io)
 target_compile_definitions(cii PRIVATE CII_VERSION="${PROJECT_VERSION}")
 target_compile_options(cii PRIVATE ${CII_WARNINGS})
 
-# Tests: unit tests of our code, and two runs of the cii program itself.
+# Tests: unit tests of our code, and runs of the cii program itself.
 enable_testing()
 
 # The unit tests are a second program. gtest_main gives it a ready main().
@@ -91,3 +92,6 @@ set_tests_properties(cli_version PROPERTIES PASS_REGULAR_EXPRESSION "^cii ${PROJ
 # cii with an unknown argument must fail (exit code 64).
 add_test(NAME cli_usage COMMAND cii --no-such-option)
 set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)
+
+# A folder that does not exist is bad input: exit code 2.
+add_test(NAME cli_bad_input COMMAND sh -c "$<TARGET_FILE:cii> inspect no-such-folder; test $? -eq 2")

@@ -45,12 +45,26 @@ FileList list_files(const fs::path& folder, const util::Limits& limits) {
   return files;
 }
 
+// Reads one file of a region, and returns the list that is in it. AWS writes the
+// list under the name of the file: Vpcs.json is {"Vpcs": [...]}.
+nlohmann::json read_list(const fs::path& path, const util::Limits& limits) {
+  const std::string name = path.stem().string();
+  const nlohmann::json data = read_json_file(path, limits);
+  if (!data.contains(name) || !data[name].is_array()) {
+    throw InputError(path.string() + ": there is no list called " + name);
+  }
+  if (data.contains("NextToken")) {
+    throw InputError(path.string() + ": the list is not complete (NextToken)");
+  }
+  return data[name];
+}
+
 // Reads the required files of one region into a RegionFiles table (map).
 RegionFiles read_region(const fs::path& folder, const util::Limits& limits) {
   RegionFiles files;
   for (const std::string name : kRequiredFiles)  // for every file
   {
-    files[name] = read_json_file(folder / (name + ".json"), limits);  // add file to region map
+    files[name] = read_list(folder / (name + ".json"), limits);  // add file to region map
   }
   return files;
 }

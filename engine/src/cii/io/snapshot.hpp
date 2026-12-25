@@ -11,7 +11,8 @@
 
 namespace cii::io {
 
-// The files of one region. The key is the file's name without .json: "Vpcs".
+// The files of one region. The key is the file's name without .json: "Vpcs". The
+// value is the list that is in the file.
 using RegionFiles = std::map<std::string, nlohmann::json>;
 
 // Everything that was read from the input folder.
