@@ -1,0 +1,23 @@
+// A range of numbers. The engine keeps IP addresses, ports and protocols this way.
+#pragma once
+
+#include <cstdint>
+#include <string>
+
+namespace cii::model {
+
+// Every number from first to last, including both. An IP address is one 32-bit number.
+struct Range {
+  std::uint32_t first = 0;
+  std::uint32_t last = 0;
+};
+
+// Turns the text of an address into a number.
+// Throws InputError if the text is not an IPv4 address.
+std::uint32_t parse_address(const std::string& text);
+
+// Turns an address with a mask into a range, from the network address to the broadcast
+// address. Throws InputError if the text is not a range.
+Range parse_cidr(const std::string& text);
+
+}  // namespace cii::model
