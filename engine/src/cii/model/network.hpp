@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -14,7 +15,7 @@ namespace cii::model {
 struct Rule {
   Range addresses;    // the source, or the destination in an outbound rule
   Range protocols;    // the numbers of the protocols
-  Range ports;        // the destination ports
+  Range ports;        // the destination ports, or the types of ICMP messages
   bool allow = true;  // false if the rule blocks; only a network ACL has such rules
   int number = 0;     // the order of checking in a network ACL, from the smallest
 };
@@ -46,6 +47,7 @@ struct RouteTable {
 struct Vpc {
   std::string region;            // where the network is
   std::vector<Range> addresses;  // usually one range
+  std::string main_table;        // the id of its main route table
 };
 
 // Connects a VPC to the internet.
@@ -66,8 +68,8 @@ struct NetworkInterface {
   std::string id;
   std::string subnet;                        // the id of its subnet
   std::vector<std::string> security_groups;  // the ids of its Security Groups
-  std::vector<std::uint32_t> private_addresses;
-  std::vector<std::uint32_t> public_addresses;  // empty if it has none
+  std::set<std::uint32_t> private_addresses;
+  std::set<std::uint32_t> public_addresses;  // empty if it has none
 };
 
 // A virtual server.
@@ -86,7 +88,7 @@ struct Network {
   std::map<std::string, SecurityGroup> security_groups;
   std::map<std::string, NetworkAcl> network_acls;
   std::map<std::string, Server> servers;
-  std::vector<std::string> warnings;  // what was not analyzed
+  std::set<std::string> warnings;  // what was not analyzed
 };
 
 }  // namespace cii::model

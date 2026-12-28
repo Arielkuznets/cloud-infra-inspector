@@ -56,6 +56,7 @@ target_compile_options(cii_core PRIVATE ${CII_WARNINGS})
 # The code that reads the input files. A library of its own, so that the core
 # stays without external libraries.
 add_library(cii_io STATIC
+  src/cii/io/build_network.cpp
   src/cii/io/json_file.cpp
   src/cii/io/json_limits.cpp
   src/cii/io/snapshot.cpp)
@@ -73,6 +74,7 @@ enable_testing()
 
 # The unit tests are a second program. gtest_main gives it a ready main().
 add_executable(cii_unit_tests
+  tests/test_build_network.cpp
   tests/test_error.cpp
   tests/test_json_file.cpp
   tests/test_json_limits.cpp
