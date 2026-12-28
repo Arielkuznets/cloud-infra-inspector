@@ -18,7 +18,7 @@ namespace {
 
 // Windows PowerShell saves text as UTF-16 unless it is told otherwise. Such a
 // file starts with the bytes FF FE or FE FF, which UTF-8 never uses.
-void reject_utf16(const std::string& text) {
+void reject_utf16(const std::string &text) {
   if (text.starts_with("\xFF\xFE") || text.starts_with("\xFE\xFF")) {
     throw InputError(
         "the file is UTF-16, not UTF-8. In PowerShell save it with: "
@@ -27,7 +27,7 @@ void reject_utf16(const std::string& text) {
 }
 
 // Reads the whole file into one string.
-std::string read_text(const std::filesystem::path& path, const util::Limits& limits) {
+std::string read_text(const std::filesystem::path &path, const util::Limits &limits) {
   std::ifstream file(path);
   if (!file) {
     throw InputError("cannot open the file");
@@ -43,10 +43,10 @@ std::string read_text(const std::filesystem::path& path, const util::Limits& lim
 
 // Turns the text into a tree of values. The library does the work, and its
 // errors become InputError, so the rest of the engine never meets them.
-nlohmann::json parse_json(const std::string& text) {
+nlohmann::json parse_json(const std::string &text) {
   try {
     return nlohmann::json::parse(text);
-  } catch (const nlohmann::json::exception& e) {
+  } catch (const nlohmann::json::exception &e) {
     // The message can quote a long string from the file: keep only its start.
     throw InputError(std::string(e.what()).substr(0, 200));
   }
@@ -54,15 +54,15 @@ nlohmann::json parse_json(const std::string& text) {
 
 }  // namespace
 
-nlohmann::json read_json_file(const std::filesystem::path& path, const util::Limits& limits) {
+nlohmann::json read_json_file(const std::filesystem::path &path, const util::Limits &limits) {
   const std::string name = path.string() + ": ";
   try {
     const std::string text = read_text(path, limits);
     check_json_limits(text, limits);
     return parse_json(text);
-  } catch (const LimitExceeded& e) {
+  } catch (const LimitExceeded &e) {
     throw LimitExceeded(e.limit, name + e.what());
-  } catch (const InputError& e) {
+  } catch (const InputError &e) {
     throw InputError(name + e.what());
   }
 }

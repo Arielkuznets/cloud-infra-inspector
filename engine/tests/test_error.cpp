@@ -29,7 +29,7 @@ TEST(Errors, LimitExceededKeepsTheLimitAndTheMessage) {
 TEST(Errors, CatchOfStdExceptionGetsTheMessage) {
   try {
     throw InputError("SecurityGroups.json is missing");
-  } catch (const std::exception& e) {
+  } catch (const std::exception &e) {
     EXPECT_STREQ(e.what(), "SecurityGroups.json is missing");
   }
 }

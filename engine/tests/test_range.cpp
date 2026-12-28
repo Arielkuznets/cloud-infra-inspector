@@ -36,7 +36,7 @@ TEST(Range, SlashZeroIsTheWholeInternet) {
 
 // No number after the address, text after the number, and numbers outside 0 to 32.
 TEST(Range, BrokenRangeIsStopped) {
-  for (const char* text : {"10.20.1.0", "10.20.1.0/24abc", "10.20.1.0/-1", "10.20.1.0/33"}) {
+  for (const char *text : {"10.20.1.0", "10.20.1.0/24abc", "10.20.1.0/-1", "10.20.1.0/33"}) {
     EXPECT_THROW(parse_cidr(text), InputError) << text;
   }
 }

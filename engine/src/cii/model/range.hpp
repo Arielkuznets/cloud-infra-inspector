@@ -14,10 +14,10 @@ struct Range {
 
 // Turns the text of an address into a number.
 // Throws InputError if the text is not an IPv4 address.
-std::uint32_t parse_address(const std::string& text);
+std::uint32_t parse_address(const std::string &text);
 
 // Turns an address with a mask into a range, from the network address to the broadcast
 // address. Throws InputError if the text is not a range.
-Range parse_cidr(const std::string& text);
+Range parse_cidr(const std::string &text);
 
 }  // namespace cii::model

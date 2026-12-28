@@ -27,7 +27,7 @@ TEST(JsonLimits, DepthOverTheLimitIsStopped) {
   try {
     check_json_limits("[{[{}]}]", kLimits);
     FAIL() << "nothing was thrown";
-  } catch (const LimitExceeded& e) {
+  } catch (const LimitExceeded &e) {
     EXPECT_EQ(e.limit, LimitId::JsonDepth);
   }
 }
@@ -78,7 +78,7 @@ TEST(JsonLimits, StringOverTheLimitIsStopped) {
   try {
     check_json_limits(R"(["123456789"])", kShortStrings);
     FAIL() << "nothing was thrown";
-  } catch (const LimitExceeded& e) {
+  } catch (const LimitExceeded &e) {
     EXPECT_EQ(e.limit, LimitId::StringBytes);
   }
 }

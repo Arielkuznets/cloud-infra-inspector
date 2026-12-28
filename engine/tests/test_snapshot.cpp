@@ -20,7 +20,7 @@ using cii::util::LimitExceeded;
 using cii::util::Limits;
 
 // Makes an input folder with one region, which has all nine files.
-fs::path make_folder(const std::string& name) {
+fs::path make_folder(const std::string &name) {
   const fs::path region = fs::path(testing::TempDir() + name) / "us-east-2";
   fs::create_directories(region);
   for (const std::string file :

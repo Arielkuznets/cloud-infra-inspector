@@ -8,7 +8,7 @@
 
 namespace cii::model {
 
-std::uint32_t parse_address(const std::string& text) {
+std::uint32_t parse_address(const std::string &text) {
   in_addr address{};
   if (inet_pton(AF_INET, text.c_str(), &address) != 1) {
     throw util::InputError(text + " is not an IPv4 address");
@@ -16,7 +16,7 @@ std::uint32_t parse_address(const std::string& text) {
   return ntohl(address.s_addr);  // the bytes are in network order: the high one first
 }
 
-Range parse_cidr(const std::string& text) {
+Range parse_cidr(const std::string &text) {
   std::istringstream in(text);
   std::string address_text;
   std::getline(in, address_text, '/');  // reads first from stream until '/' into address text.

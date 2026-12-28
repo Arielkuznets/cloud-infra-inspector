@@ -12,6 +12,6 @@ namespace cii::io {
 // Throws LimitExceeded if more than limits.json_depth brackets are open at
 // once, or if one string inside the JSON is longer than limits.string_bytes.
 // It does not check that the JSON is correct: the parser does that.
-void check_json_limits(const std::string& text, const util::Limits& limits);
+void check_json_limits(const std::string &text, const util::Limits &limits);
 
 }  // namespace cii::io

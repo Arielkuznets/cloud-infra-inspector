@@ -19,7 +19,7 @@ using cii::util::Limits;
 
 // Writes a file for one test and returns its path. Tests can run at the same
 // time, so each one uses file names of its own.
-std::filesystem::path write_file(const std::string& name, const std::string& text) {
+std::filesystem::path write_file(const std::string &name, const std::string &text) {
   std::filesystem::path path = testing::TempDir() + name;
   std::ofstream file(path);
   file << text;
@@ -39,12 +39,12 @@ TEST(JsonFile, Utf8FromPowerShellIsRead) {
 }
 
 // Reads a file that must fail. Returns the type of the error and its message.
-std::string error_from(const std::filesystem::path& path, const Limits& limits = {}) {
+std::string error_from(const std::filesystem::path &path, const Limits &limits = {}) {
   try {
     read_json_file(path, limits);
-  } catch (const LimitExceeded& e) {
+  } catch (const LimitExceeded &e) {
     return std::string("LimitExceeded: ") + e.what();
-  } catch (const InputError& e) {
+  } catch (const InputError &e) {
     return std::string("InputError: ") + e.what();
   }
   return "no error";
@@ -106,7 +106,7 @@ TEST(JsonFile, FileOverTheLimitIsStopped) {
   try {
     read_json_file(path, kTenBytes);
     FAIL() << "nothing was thrown";
-  } catch (const LimitExceeded& e) {
+  } catch (const LimitExceeded &e) {
     EXPECT_EQ(e.limit, LimitId::FileBytes);
     EXPECT_EQ(e.what(), path.string() + ": the file is too large");
   }
