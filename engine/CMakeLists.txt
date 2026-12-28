@@ -48,13 +48,15 @@ FetchContent_Declare(googletest  # the unit tests are written with it
 FetchContent_MakeAvailable(nlohmann_json googletest)
 
 # The core library. It links no external library.
-# INTERFACE: only headers so far, so there is nothing to compile yet.
-add_library(cii_core INTERFACE)
-target_include_directories(cii_core INTERFACE src)
+add_library(cii_core STATIC
+  src/cii/model/range.cpp)
+target_include_directories(cii_core PUBLIC src)
+target_compile_options(cii_core PRIVATE ${CII_WARNINGS})
 
 # The code that reads the input files. A library of its own, so that the core
 # stays without external libraries.
 add_library(cii_io STATIC
+  src/cii/io/build_network.cpp
   src/cii/io/json_file.cpp
   src/cii/io/json_limits.cpp
   src/cii/io/snapshot.cpp)
@@ -72,9 +74,11 @@ enable_testing()
 
 # The unit tests are a second program. gtest_main gives it a ready main().
 add_executable(cii_unit_tests
+  tests/test_build_network.cpp
   tests/test_error.cpp
   tests/test_json_file.cpp
   tests/test_json_limits.cpp
+  tests/test_range.cpp
   tests/test_snapshot.cpp)
 target_link_libraries(cii_unit_tests PRIVATE cii_core cii_io GTest::gtest_main)
 target_compile_options(cii_unit_tests PRIVATE ${CII_WARNINGS})

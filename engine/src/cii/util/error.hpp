@@ -20,11 +20,11 @@ struct InputError : std::runtime_error {
 struct LimitExceeded : std::runtime_error {
   LimitId limit;
 
-  LimitExceeded(LimitId id, const std::string& detail) : std::runtime_error(detail), limit(id) {}
+  LimitExceeded(LimitId id, const std::string &detail) : std::runtime_error(detail), limit(id) {}
 };
 
 // Throws LimitExceeded if the value is over its limit.
-inline void check_limit(std::uint64_t value, std::uint64_t limit, LimitId id, const char* message) {
+inline void check_limit(std::uint64_t value, std::uint64_t limit, LimitId id, const char *message) {
   if (value > limit) {
     throw LimitExceeded(id, message);
   }

@@ -1,4 +1,4 @@
-# Layout of the C++ code: Google style (2-space indent), with two changes.
+# Layout of the C++ code: Google style (2-space indent), with three changes.
 # Run "clang-format -i <file>" to apply it; CI checks it with --dry-run.
 ---
 Language: Cpp
@@ -9,3 +9,7 @@ ColumnLimit: 100
 
 # A function outside a class, such as a TEST, is not squeezed into one line.
 AllowShortFunctionsOnASingleLine: Inline
+
+# & and * stand next to the name, as in C.
+PointerAlignment: Right
+DerivePointerAlignment: false

@@ -24,6 +24,6 @@ struct Snapshot {
 // Reads the input folder, which has one sub-folder for each region. Throws
 // InputError if it has no regions, or if a file that every region must have is
 // missing or not correct, and LimitExceeded if the input is over a limit.
-Snapshot read_snapshot(const std::filesystem::path& folder, const util::Limits& limits);
+Snapshot read_snapshot(const std::filesystem::path &folder, const util::Limits &limits);
 
 }  // namespace cii::io

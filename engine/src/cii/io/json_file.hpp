@@ -12,6 +12,6 @@ namespace cii::io {
 // Throws LimitExceeded if the file is over one of the limits, and InputError
 // if it cannot be opened, is not UTF-8, or is not correct JSON. The message
 // starts with the path of the file.
-nlohmann::json read_json_file(const std::filesystem::path& path, const util::Limits& limits);
+nlohmann::json read_json_file(const std::filesystem::path &path, const util::Limits &limits);
 
 }  // namespace cii::io

@@ -30,11 +30,11 @@ using FileList = std::vector<fs::path>;
 // Returns all the files in the folder and in its sub-folders. Stops as soon as
 // there are too many of them, or they are too large together.
 // Time: O(n) for n files. Memory: O(n).
-FileList list_files(const fs::path& folder, const util::Limits& limits) {
+FileList list_files(const fs::path &folder, const util::Limits &limits) {
   FileList files;
   std::uint64_t bytes = 0;
   std::error_code error;  // a folder that cannot be opened acts like an empty one
-  for (const auto& entry : fs::recursive_directory_iterator(folder, error)) {
+  for (const auto &entry : fs::recursive_directory_iterator(folder, error)) {
     if (entry.is_regular_file()) {
       files.push_back(entry.path());
       bytes += entry.file_size();
@@ -47,7 +47,7 @@ FileList list_files(const fs::path& folder, const util::Limits& limits) {
 
 // Reads one file of a region, and returns the list that is in it. AWS writes the
 // list under the name of the file: Vpcs.json is {"Vpcs": [...]}.
-nlohmann::json read_list(const fs::path& path, const util::Limits& limits) {
+nlohmann::json read_list(const fs::path &path, const util::Limits &limits) {
   const std::string name = path.stem().string();
   const nlohmann::json data = read_json_file(path, limits);
   if (!data.contains(name) || !data[name].is_array()) {
@@ -60,7 +60,7 @@ nlohmann::json read_list(const fs::path& path, const util::Limits& limits) {
 }
 
 // Reads the required files of one region into a RegionFiles table (map).
-RegionFiles read_region(const fs::path& folder, const util::Limits& limits) {
+RegionFiles read_region(const fs::path &folder, const util::Limits &limits) {
   RegionFiles files;
   for (const std::string name : kRequiredFiles)  // for every file
   {
@@ -70,7 +70,7 @@ RegionFiles read_region(const fs::path& folder, const util::Limits& limits) {
 }
 
 // True if the file is one of those that read_region read.
-bool was_read(const fs::path& file, const Snapshot& snapshot) {
+bool was_read(const fs::path &file, const Snapshot &snapshot) {
   const std::string region = file.parent_path().filename().string();
   const std::string name = file.stem().string();
   return file.extension() == ".json" && snapshot.regions.contains(region) &&
@@ -79,9 +79,9 @@ bool was_read(const fs::path& file, const Snapshot& snapshot) {
 
 // Returns a warning for every file that was not read.
 // Time: O(n log n) for n files, because of the sort. Memory: O(n).
-std::vector<std::string> find_unread_files(const FileList& files, const Snapshot& snapshot) {
+std::vector<std::string> find_unread_files(const FileList &files, const Snapshot &snapshot) {
   std::vector<std::string> warnings;
-  for (const fs::path& file : files) {
+  for (const fs::path &file : files) {
     if (!was_read(file, snapshot)) {
       warnings.push_back(file.string() + ": this file is not analyzed");
     }
@@ -92,12 +92,12 @@ std::vector<std::string> find_unread_files(const FileList& files, const Snapshot
 
 }  // namespace
 
-Snapshot read_snapshot(const fs::path& folder, const util::Limits& limits) {
+Snapshot read_snapshot(const fs::path &folder, const util::Limits &limits) {
   const FileList files = list_files(folder, limits);
   Snapshot snapshot;
   std::error_code error;  // with it, a folder that cannot be opened acts like an empty one
   // for every folder, that is a region
-  for (const auto& entry : fs::directory_iterator(folder, error)) {
+  for (const auto &entry : fs::directory_iterator(folder, error)) {
     if (entry.is_directory()) {
       const std::string region = entry.path().filename().string();
       snapshot.regions[region] = read_region(entry.path(), limits);  // add to snapshot map
