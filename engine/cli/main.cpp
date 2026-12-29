@@ -6,6 +6,8 @@
 #include <string>       // string
 #include <string_view>  //string view
 
+#include "cii/io/build_network.hpp"
+#include "cii/io/network_json.hpp"
 #include "cii/io/snapshot.hpp"
 #include "cii/util/error.hpp"
 #include "cii/util/limits.hpp"
@@ -19,18 +21,11 @@ constexpr int kExitLimit = 3;     // the input is over one of the limits
 constexpr int kExitInternal = 4;  // a bug in the engine
 constexpr int kExitUsage = 64;    // EX_USAGE: the command line itself is wrong
 
-// Reads the input folder, and prints how many records there are in each file.
+// Reads the input folder, and prints the network that was built from it.
 void inspect(const std::string &folder) {
   const cii::io::Snapshot snapshot = cii::io::read_snapshot(folder, cii::util::Limits{});
-  for (const auto &[region, files] : snapshot.regions) {
-    std::cout << region << '\n';
-    for (const auto &[name, list] : files) {
-      std::cout << "  " << name << ": " << list.size() << '\n';
-    }
-  }
-  for (const std::string &warning : snapshot.warnings) {
-    std::cerr << "warning: " << warning << '\n';
-  }
+  const cii::model::Network network = cii::io::build_network(snapshot);
+  std::cout << cii::io::network_to_json(network).dump(2) << '\n';
 }
 
 // Runs the command that is written on the command line.

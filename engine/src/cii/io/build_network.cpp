@@ -426,6 +426,9 @@ void add_region(const std::string &region, const RegionFiles &files, Network &ne
 
 Network build_network(const Snapshot &snapshot) {
   Network network;
+  for (const std::string &warning : snapshot.warnings) {
+    network.warnings.insert(warning);
+  }
   for (const auto &[region, files] : snapshot.regions) {
     add_region(region, files, network);
   }
