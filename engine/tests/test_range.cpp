@@ -1,4 +1,5 @@
-// Unit tests for model/range.hpp: from the text of an address or a range to numbers.
+// Unit tests for model/range.hpp: from the text of an address or a range to numbers,
+// and back.
 #include <gtest/gtest.h>
 
 #include "cii/model/range.hpp"
@@ -6,6 +7,8 @@
 
 namespace {
 
+using cii::model::address_to_text;
+using cii::model::cidr_to_text;
 using cii::model::parse_address;
 using cii::model::parse_cidr;
 using cii::model::Range;
@@ -18,6 +21,18 @@ TEST(Range, AddressIsOneNumber) {
 // Every part of an address is at most 255.
 TEST(Range, BrokenAddressIsStopped) {
   EXPECT_THROW(parse_address("10.20.300.0"), InputError);
+}
+
+TEST(Range, NumberGoesBackToTheSameAddress) {
+  for (const char *text : {"0.0.0.0", "10.20.1.207", "255.255.255.255"}) {
+    EXPECT_EQ(address_to_text(parse_address(text)), text);
+  }
+}
+
+TEST(Range, RangeGoesBackToItsAddressAndMask) {
+  for (const char *text : {"0.0.0.0/0", "10.20.1.0/24", "10.20.1.207/32"}) {
+    EXPECT_EQ(cidr_to_text(parse_cidr(text)), text);
+  }
 }
 
 // Any address of the subnet gives the same range.

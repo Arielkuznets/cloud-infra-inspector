@@ -59,6 +59,7 @@ add_library(cii_io STATIC
   src/cii/io/build_network.cpp
   src/cii/io/json_file.cpp
   src/cii/io/json_limits.cpp
+  src/cii/io/network_json.cpp
   src/cii/io/snapshot.cpp)
 target_link_libraries(cii_io PUBLIC cii_core nlohmann_json::nlohmann_json)
 target_compile_options(cii_io PRIVATE ${CII_WARNINGS})
@@ -78,6 +79,7 @@ add_executable(cii_unit_tests
   tests/test_error.cpp
   tests/test_json_file.cpp
   tests/test_json_limits.cpp
+  tests/test_network_json.cpp
   tests/test_range.cpp
   tests/test_snapshot.cpp)
 target_link_libraries(cii_unit_tests PRIVATE cii_core cii_io GTest::gtest_main)
@@ -100,7 +102,8 @@ set_tests_properties(cli_usage PROPERTIES WILL_FAIL TRUE)
 # A folder that does not exist is bad input: exit code 2.
 add_test(NAME cli_bad_input COMMAND sh -c "$<TARGET_FILE:cii> inspect no-such-folder; test $? -eq 2")
 
-# The two example networks can be read.
+# The two example networks can be read. One of the servers of Batfish has a known address.
 set(CII_NETWORKS ${PROJECT_SOURCE_DIR}/../scenarios/external)
 add_test(NAME cli_batfish COMMAND cii inspect ${CII_NETWORKS}/batfish/aws_configs)
+set_tests_properties(cli_batfish PROPERTIES PASS_REGULAR_EXPRESSION "13[.]59[.]144[.]125")
 add_test(NAME cli_terragoat COMMAND cii inspect ${CII_NETWORKS}/terragoat/aws_configs)

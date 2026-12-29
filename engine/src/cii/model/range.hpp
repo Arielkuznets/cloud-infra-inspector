@@ -20,4 +20,11 @@ std::uint32_t parse_address(const std::string &text);
 // address. Throws InputError if the text is not a range.
 Range parse_cidr(const std::string &text);
 
+// Turns the number of an address back into text: the opposite of parse_address.
+std::string address_to_text(std::uint32_t address);
+
+// Turns a range back into text: its first address, / and the length of the mask. The opposite of
+// parse_cidr, so it is right only for a range that came from a mask.
+std::string cidr_to_text(const Range &range);
+
 }  // namespace cii::model
