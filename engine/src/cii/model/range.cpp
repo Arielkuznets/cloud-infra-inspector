@@ -2,6 +2,7 @@
 
 #include <arpa/inet.h>  // Linux API for IP
 
+#include <bit>
 #include <sstream>
 
 #include "cii/util/error.hpp"
@@ -29,6 +30,22 @@ Range parse_cidr(const std::string &text) {
   // The mask: prefix_length ones and then zeros.
   const auto mask = static_cast<std::uint32_t>(0xFFFFFFFFull << (32 - prefix_length));
   return {.first = address & mask, .last = address | ~mask};  // network address, broadcast address
+}
+
+std::string address_to_text(std::uint32_t address) {
+  const in_addr bytes{.s_addr = htonl(address)};
+  char text[INET_ADDRSTRLEN] = "";
+  inet_ntop(AF_INET, &bytes, text,
+            sizeof(text));  // Converts the binary IPv4 address to a human-readable string
+                            // representation (e.g., "192.168.1.1").
+  return text;
+}
+
+std::string cidr_to_text(const Range &range) {
+  // ^ gives 0 for equal bits, so the zeros on the left are the bits of the mask.
+  const int prefix_length = std::countl_zero(range.first ^ range.last);  // prefix value of the cidr
+  return address_to_text(range.first) + "/" +
+         std::to_string(prefix_length);  // format xxx.xxx.xxx.xxx/yy
 }
 
 }  // namespace cii::model
