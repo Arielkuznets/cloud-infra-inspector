@@ -1,0 +1,232 @@
+{
+    "Subnets": [
+        {
+            "AvailabilityZoneId": "usw2-az2",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-1289f1514b4c49ce3",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-1289f1514b4c49ce3",
+            "State": "available",
+            "VpcId": "vpc-23b68f714087ed17d",
+            "CidrBlock": "172.31.0.0/20",
+            "AvailableIpAddressCount": 4091,
+            "AvailabilityZone": "us-west-2a",
+            "DefaultForAz": true,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "usw2-az2",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "123456789012-acme-dev-subnet"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-fcfadca455eeff010",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-fcfadca455eeff010",
+            "State": "available",
+            "VpcId": "vpc-5f6f0311de49061a3",
+            "CidrBlock": "172.16.10.0/24",
+            "AvailableIpAddressCount": 248,
+            "AvailabilityZone": "us-west-2a",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "usw2-az2",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "kubernetes.io/cluster/123456789012-acme-dev-eks",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "kubernetes.io/cluster/$${local.eks_name.value}",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "kubernetes.io/cluster/$$${local.eks_name.value}",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "kubernetes.io/cluster/${local.eks_name.value}",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "123456789012-acme-dev-eks-subnet"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-86ca17cb5347d15d7",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-86ca17cb5347d15d7",
+            "State": "available",
+            "VpcId": "vpc-1fb7e5932e6ec8315",
+            "CidrBlock": "10.10.10.0/24",
+            "AvailableIpAddressCount": 251,
+            "AvailabilityZone": "us-west-2a",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "usw2-az1",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-184de9d9bb891cd1c",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-184de9d9bb891cd1c",
+            "State": "available",
+            "VpcId": "vpc-23b68f714087ed17d",
+            "CidrBlock": "172.31.16.0/20",
+            "AvailableIpAddressCount": 4091,
+            "AvailabilityZone": "us-west-2b",
+            "DefaultForAz": true,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "usw2-az1",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "123456789012-acme-dev-subnet2"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-ed21b50780ef4d6c1",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-ed21b50780ef4d6c1",
+            "State": "available",
+            "VpcId": "vpc-5f6f0311de49061a3",
+            "CidrBlock": "172.16.11.0/24",
+            "AvailableIpAddressCount": 251,
+            "AvailabilityZone": "us-west-2b",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "usw2-az1",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [
+                {
+                    "Key": "kubernetes.io/cluster/${local.eks_name.value}",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "kubernetes.io/cluster/$$${local.eks_name.value}",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "kubernetes.io/cluster/123456789012-acme-dev-eks",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "kubernetes.io/cluster/$${local.eks_name.value}",
+                    "Value": "shared"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "123456789012-acme-dev-eks-subnet2"
+                }
+            ],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-f5f4e2cfb21550852",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-f5f4e2cfb21550852",
+            "State": "available",
+            "VpcId": "vpc-1fb7e5932e6ec8315",
+            "CidrBlock": "10.10.11.0/24",
+            "AvailableIpAddressCount": 251,
+            "AvailabilityZone": "us-west-2b",
+            "DefaultForAz": false,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "usw2-az3",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-5ca11afd332014b20",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-5ca11afd332014b20",
+            "State": "available",
+            "VpcId": "vpc-23b68f714087ed17d",
+            "CidrBlock": "172.31.32.0/20",
+            "AvailableIpAddressCount": 4091,
+            "AvailabilityZone": "us-west-2c",
+            "DefaultForAz": true,
+            "MapPublicIpOnLaunch": true
+        },
+        {
+            "AvailabilityZoneId": "usw2-az4",
+            "OwnerId": "123456789012",
+            "AssignIpv6AddressOnCreation": false,
+            "Ipv6CidrBlockAssociationSet": [],
+            "Tags": [],
+            "SubnetArn": "arn:aws:ec2:us-west-2:123456789012:subnet/subnet-3768b0380ab7aefcc",
+            "Ipv6Native": false,
+            "PrivateDnsNameOptionsOnLaunch": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "SubnetId": "subnet-3768b0380ab7aefcc",
+            "State": "available",
+            "VpcId": "vpc-23b68f714087ed17d",
+            "CidrBlock": "172.31.48.0/20",
+            "AvailableIpAddressCount": 4091,
+            "AvailabilityZone": "us-west-2d",
+            "DefaultForAz": true,
+            "MapPublicIpOnLaunch": true
+        }
+    ]
+}

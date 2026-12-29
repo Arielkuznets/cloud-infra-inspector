@@ -1,0 +1,132 @@
+{
+    "NetworkInterfaces": [
+        {
+            "AvailabilityZone": "us-west-2a",
+            "Description": "",
+            "Groups": [
+                {
+                    "GroupId": "sg-0c053f73b625dddc2",
+                    "GroupName": "default"
+                }
+            ],
+            "InterfaceType": "interface",
+            "Ipv6Addresses": [],
+            "MacAddress": "02:00:00:9a:db:82",
+            "NetworkInterfaceId": "eni-2da1c04c94ba6810b",
+            "OwnerId": "123456789012",
+            "PrivateDnsName": "ip-172-16-10-100.ec2.internal",
+            "PrivateIpAddress": "172.16.10.100",
+            "PrivateIpAddresses": [
+                {
+                    "Primary": true,
+                    "PrivateDnsName": "ip-172-16-10-100.ec2.internal",
+                    "PrivateIpAddress": "172.16.10.100"
+                }
+            ],
+            "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+            "RequesterManaged": false,
+            "SourceDestCheck": true,
+            "Status": "available",
+            "SubnetId": "subnet-fcfadca455eeff010",
+            "TagSet": [
+                {
+                    "Key": "Name",
+                    "Value": "123456789012-acme-dev-primary_network_interface"
+                }
+            ],
+            "VpcId": "vpc-5f6f0311de49061a3"
+        },
+        {
+            "Association": {
+                "IpOwnerId": "123456789012",
+                "PublicDnsName": "ip-54-214-205-142.ec2.internal",
+                "PublicIp": "54.214.205.142"
+            },
+            "Attachment": {
+                "AttachTime": "2026-11-19T16:31:58.000Z",
+                "AttachmentId": "eni-attach-71d57eff8979c0d57",
+                "DeleteOnTermination": false,
+                "DeviceIndex": 0,
+                "NetworkCardIndex": 0,
+                "InstanceId": "i-537cd2c98e90713c5",
+                "InstanceOwnerId": "123456789012",
+                "Status": "attached"
+            },
+            "AvailabilityZone": "us-west-2a",
+            "Description": "Primary network interface",
+            "Groups": [
+                {
+                    "GroupId": "sg-0cb214ce97bc35b43",
+                    "GroupName": "123456789012-acme-dev-sg"
+                }
+            ],
+            "InterfaceType": "interface",
+            "Ipv6Addresses": [],
+            "MacAddress": "02:00:00:4d:01:e1",
+            "NetworkInterfaceId": "eni-0d95c7e2507752ceb",
+            "OwnerId": "123456789012",
+            "PrivateDnsName": "ip-172-16-10-4.ec2.internal",
+            "PrivateIpAddress": "172.16.10.4",
+            "PrivateIpAddresses": [
+                {
+                    "Primary": true,
+                    "PrivateDnsName": "ip-172-16-10-4.ec2.internal",
+                    "PrivateIpAddress": "172.16.10.4"
+                }
+            ],
+            "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+            "RequesterManaged": false,
+            "SourceDestCheck": true,
+            "Status": "in-use",
+            "SubnetId": "subnet-fcfadca455eeff010",
+            "TagSet": [],
+            "VpcId": "vpc-5f6f0311de49061a3"
+        },
+        {
+            "Association": {
+                "IpOwnerId": "123456789012",
+                "PublicDnsName": "ip-54-214-86-187.ec2.internal",
+                "PublicIp": "54.214.86.187"
+            },
+            "Attachment": {
+                "AttachTime": "2026-11-19T16:33:18.000Z",
+                "AttachmentId": "eni-attach-9e8dab46f52c15443",
+                "DeleteOnTermination": false,
+                "DeviceIndex": 0,
+                "NetworkCardIndex": 0,
+                "InstanceId": "i-8659b0b1c452247f2",
+                "InstanceOwnerId": "123456789012",
+                "Status": "attached"
+            },
+            "AvailabilityZone": "us-west-2a",
+            "Description": "Primary network interface",
+            "Groups": [
+                {
+                    "GroupId": "sg-0cb214ce97bc35b43",
+                    "GroupName": "123456789012-acme-dev-sg"
+                }
+            ],
+            "InterfaceType": "interface",
+            "Ipv6Addresses": [],
+            "MacAddress": "02:00:00:2f:f1:d6",
+            "NetworkInterfaceId": "eni-70dde30ce3329df40",
+            "OwnerId": "123456789012",
+            "PrivateDnsName": "ip-172-16-10-5.ec2.internal",
+            "PrivateIpAddress": "172.16.10.5",
+            "PrivateIpAddresses": [
+                {
+                    "Primary": true,
+                    "PrivateDnsName": "ip-172-16-10-5.ec2.internal",
+                    "PrivateIpAddress": "172.16.10.5"
+                }
+            ],
+            "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+            "RequesterManaged": false,
+            "SourceDestCheck": true,
+            "Status": "in-use",
+            "SubnetId": "subnet-fcfadca455eeff010",
+            "TagSet": [],
+            "VpcId": "vpc-5f6f0311de49061a3"
+        }
+    ]
+}

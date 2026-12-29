@@ -1,0 +1,253 @@
+{
+    "Reservations": [
+        {
+            "ReservationId": "r-a2b987ea18da2b30b",
+            "OwnerId": "123456789012",
+            "Groups": [],
+            "Instances": [
+                {
+                    "Architecture": "x86_64",
+                    "BlockDeviceMappings": [
+                        {
+                            "DeviceName": "/dev/sda1",
+                            "Ebs": {
+                                "AttachTime": "2026-11-19T16:31:58.000Z",
+                                "DeleteOnTermination": true,
+                                "Status": "attached",
+                                "VolumeId": "vol-2f3762a005c0091d4"
+                            }
+                        }
+                    ],
+                    "ClientToken": "terraform-20261119163158218100000002",
+                    "EbsOptimized": false,
+                    "Hypervisor": "xen",
+                    "NetworkInterfaces": [
+                        {
+                            "Association": {
+                                "IpOwnerId": "123456789012",
+                                "PublicDnsName": "ip-54-214-205-142.ec2.internal",
+                                "PublicIp": "54.214.205.142"
+                            },
+                            "Attachment": {
+                                "AttachTime": "2026-11-19T16:31:58.000Z",
+                                "AttachmentId": "eni-attach-71d57eff8979c0d57",
+                                "DeleteOnTermination": false,
+                                "DeviceIndex": 0,
+                                "Status": "attached",
+                                "NetworkCardIndex": 0
+                            },
+                            "Description": "Primary network interface",
+                            "Groups": [
+                                {
+                                    "GroupId": "sg-0cb214ce97bc35b43",
+                                    "GroupName": "123456789012-acme-dev-sg"
+                                }
+                            ],
+                            "Ipv6Addresses": [],
+                            "MacAddress": "02:00:00:4d:01:e1",
+                            "NetworkInterfaceId": "eni-0d95c7e2507752ceb",
+                            "OwnerId": "123456789012",
+                            "PrivateDnsName": "ip-172-16-10-4.ec2.internal",
+                            "PrivateIpAddress": "172.16.10.4",
+                            "PrivateIpAddresses": [
+                                {
+                                    "Association": {
+                                        "IpOwnerId": "123456789012",
+                                        "PublicDnsName": "ip-54-214-205-142.ec2.internal",
+                                        "PublicIp": "54.214.205.142"
+                                    },
+                                    "Primary": true,
+                                    "PrivateIpAddress": "172.16.10.4"
+                                }
+                            ],
+                            "SourceDestCheck": true,
+                            "Status": "in-use",
+                            "SubnetId": "subnet-fcfadca455eeff010",
+                            "VpcId": "vpc-5f6f0311de49061a3",
+                            "InterfaceType": "interface"
+                        }
+                    ],
+                    "RootDeviceName": "/dev/sda1",
+                    "RootDeviceType": "ebs",
+                    "SecurityGroups": [],
+                    "SourceDestCheck": true,
+                    "SriovNetSupport": "simple",
+                    "StateReason": {
+                        "Code": "",
+                        "Message": ""
+                    },
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "123456789012-acme-dev-ec2"
+                        }
+                    ],
+                    "VirtualizationType": "paravirtual",
+                    "HibernationOptions": {
+                        "Configured": false
+                    },
+                    "MetadataOptions": {
+                        "State": "applied",
+                        "HttpTokens": "optional",
+                        "HttpPutResponseHopLimit": 1,
+                        "HttpEndpoint": "enabled",
+                        "HttpProtocolIpv6": "disabled",
+                        "InstanceMetadataTags": "disabled"
+                    },
+                    "InstanceId": "i-537cd2c98e90713c5",
+                    "ImageId": "ami-09a5b0b7edf08843d",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "PrivateDnsName": "ip-172-16-10-4.us-west-2.compute.internal",
+                    "PublicDnsName": "ec2-54-214-205-142.us-west-2.compute.amazonaws.com",
+                    "StateTransitionReason": "",
+                    "AmiLaunchIndex": 0,
+                    "ProductCodes": [],
+                    "InstanceType": "t2.nano",
+                    "LaunchTime": "2026-11-19T16:31:58.000Z",
+                    "Placement": {
+                        "GroupName": "",
+                        "Tenancy": "default",
+                        "AvailabilityZone": "us-west-2a"
+                    },
+                    "KernelId": "None",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "SubnetId": "subnet-fcfadca455eeff010",
+                    "VpcId": "vpc-5f6f0311de49061a3",
+                    "PrivateIpAddress": "172.16.10.4",
+                    "PublicIpAddress": "54.214.205.142"
+                }
+            ]
+        },
+        {
+            "ReservationId": "r-c1bcd838f6960b2dd",
+            "OwnerId": "123456789012",
+            "Groups": [],
+            "Instances": [
+                {
+                    "Architecture": "x86_64",
+                    "BlockDeviceMappings": [
+                        {
+                            "DeviceName": "/dev/sda1",
+                            "Ebs": {
+                                "AttachTime": "2026-11-19T16:33:18.000Z",
+                                "DeleteOnTermination": true,
+                                "Status": "attached",
+                                "VolumeId": "vol-00d31f737d0e0e36c"
+                            }
+                        }
+                    ],
+                    "ClientToken": "terraform-20261119163318783900000003",
+                    "EbsOptimized": false,
+                    "Hypervisor": "xen",
+                    "IamInstanceProfile": {
+                        "Arn": "arn:aws:iam::123456789012:instance-profile/123456789012-acme-dev-profile",
+                        "Id": "iip-assoc-a35ee4134aff7f819"
+                    },
+                    "NetworkInterfaces": [
+                        {
+                            "Association": {
+                                "IpOwnerId": "123456789012",
+                                "PublicDnsName": "ip-54-214-86-187.ec2.internal",
+                                "PublicIp": "54.214.86.187"
+                            },
+                            "Attachment": {
+                                "AttachTime": "2026-11-19T16:33:18.000Z",
+                                "AttachmentId": "eni-attach-9e8dab46f52c15443",
+                                "DeleteOnTermination": false,
+                                "DeviceIndex": 0,
+                                "Status": "attached",
+                                "NetworkCardIndex": 0
+                            },
+                            "Description": "Primary network interface",
+                            "Groups": [
+                                {
+                                    "GroupId": "sg-0cb214ce97bc35b43",
+                                    "GroupName": "123456789012-acme-dev-sg"
+                                }
+                            ],
+                            "Ipv6Addresses": [],
+                            "MacAddress": "02:00:00:2f:f1:d6",
+                            "NetworkInterfaceId": "eni-70dde30ce3329df40",
+                            "OwnerId": "123456789012",
+                            "PrivateDnsName": "ip-172-16-10-5.ec2.internal",
+                            "PrivateIpAddress": "172.16.10.5",
+                            "PrivateIpAddresses": [
+                                {
+                                    "Association": {
+                                        "IpOwnerId": "123456789012",
+                                        "PublicDnsName": "ip-54-214-86-187.ec2.internal",
+                                        "PublicIp": "54.214.86.187"
+                                    },
+                                    "Primary": true,
+                                    "PrivateIpAddress": "172.16.10.5"
+                                }
+                            ],
+                            "SourceDestCheck": true,
+                            "Status": "in-use",
+                            "SubnetId": "subnet-fcfadca455eeff010",
+                            "VpcId": "vpc-5f6f0311de49061a3",
+                            "InterfaceType": "interface"
+                        }
+                    ],
+                    "RootDeviceName": "/dev/xvda",
+                    "RootDeviceType": "ebs",
+                    "SecurityGroups": [],
+                    "SourceDestCheck": true,
+                    "SriovNetSupport": "simple",
+                    "StateReason": {
+                        "Code": "",
+                        "Message": ""
+                    },
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "123456789012-acme-dev-dbapp"
+                        }
+                    ],
+                    "VirtualizationType": "hvm",
+                    "HibernationOptions": {
+                        "Configured": false
+                    },
+                    "MetadataOptions": {
+                        "State": "applied",
+                        "HttpTokens": "optional",
+                        "HttpPutResponseHopLimit": 1,
+                        "HttpEndpoint": "enabled",
+                        "HttpProtocolIpv6": "disabled",
+                        "InstanceMetadataTags": "disabled"
+                    },
+                    "InstanceId": "i-8659b0b1c452247f2",
+                    "ImageId": "ami-03de0549611f8e842",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "PrivateDnsName": "ip-172-16-10-5.us-west-2.compute.internal",
+                    "PublicDnsName": "ec2-54-214-86-187.us-west-2.compute.amazonaws.com",
+                    "StateTransitionReason": "",
+                    "AmiLaunchIndex": 0,
+                    "ProductCodes": [],
+                    "InstanceType": "t2.nano",
+                    "LaunchTime": "2026-11-19T16:33:18.000Z",
+                    "Placement": {
+                        "GroupName": "",
+                        "Tenancy": "default",
+                        "AvailabilityZone": "us-west-2a"
+                    },
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "SubnetId": "subnet-fcfadca455eeff010",
+                    "VpcId": "vpc-5f6f0311de49061a3",
+                    "PrivateIpAddress": "172.16.10.5",
+                    "PublicIpAddress": "54.214.86.187"
+                }
+            ]
+        }
+    ]
+}
