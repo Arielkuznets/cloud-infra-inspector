@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace cii::model {
 
@@ -26,5 +27,14 @@ std::string address_to_text(std::uint32_t address);
 // Turns a range back into text: its first address, / and the length of the mask. The opposite of
 // parse_cidr, so it is right only for a range that came from a mask.
 std::string cidr_to_text(const Range &range);
+
+// The numbers that are in both ranges. The result is empty if there are none.
+Range range_intersect(const Range &a, const Range &b);
+
+// A range is empty if it ends before it starts.
+bool range_is_empty(const Range &range);
+
+// What remains of a after the numbers of b are taken out: two ranges, one or none.
+std::vector<Range> range_subtract(const Range &a, const Range &b);
 
 }  // namespace cii::model

@@ -2,6 +2,7 @@
 
 #include <arpa/inet.h>  // Linux API for IP
 
+#include <algorithm>
 #include <bit>
 #include <sstream>
 
@@ -46,6 +47,30 @@ std::string cidr_to_text(const Range &range) {
   const int prefix_length = std::countl_zero(range.first ^ range.last);  // prefix value of the cidr
   return address_to_text(range.first) + "/" +
          std::to_string(prefix_length);  // format xxx.xxx.xxx.xxx/yy
+}
+//&
+Range range_intersect(const Range &a, const Range &b) {
+  return {.first = std::max(a.first, b.first),
+          .last = std::min(a.last, b.last)};  // the bigger start and the smaller end
+}
+
+bool range_is_empty(const Range &range) {
+  return range.first > range.last;  // if the start is greater than the end, the range is empty
+}
+
+std::vector<Range> range_subtract(const Range &a, const Range &b) {
+  const Range shared = range_intersect(a, b);  // the part to take out of a
+  if (range_is_empty(shared)) {
+    return {a};  // nothing to take out: a stays whole
+  }
+  std::vector<Range> remaining;  // the parts of a that stay
+  if (a.first < shared.first) {  // a part remains before the shared one
+    remaining.push_back({.first = a.first, .last = shared.first - 1});
+  }
+  if (shared.last < a.last) {  // a part remains after the shared one
+    remaining.push_back({.first = shared.last + 1, .last = a.last});
+  }
+  return remaining;
 }
 
 }  // namespace cii::model
