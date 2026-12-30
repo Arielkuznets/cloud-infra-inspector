@@ -49,7 +49,8 @@ FetchContent_MakeAvailable(nlohmann_json googletest)
 
 # The core library. It links no external library.
 add_library(cii_core STATIC
-  src/cii/model/range.cpp)
+  src/cii/model/range.cpp
+  src/cii/packet/packet_set.cpp)
 target_include_directories(cii_core PUBLIC src)
 target_compile_options(cii_core PRIVATE ${CII_WARNINGS})
 
@@ -80,6 +81,7 @@ add_executable(cii_unit_tests
   tests/test_json_file.cpp
   tests/test_json_limits.cpp
   tests/test_network_json.cpp
+  tests/test_packet_set.cpp
   tests/test_range.cpp
   tests/test_snapshot.cpp)
 target_link_libraries(cii_unit_tests PRIVATE cii_core cii_io GTest::gtest_main)
